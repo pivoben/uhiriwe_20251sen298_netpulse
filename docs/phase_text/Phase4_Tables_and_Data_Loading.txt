@@ -1,0 +1,253 @@
+1 
+ 
+Faculty of Information Technology — All Departments 
+FINAL EXAM — Capstone Project 
+Course: INSY 8311 – Database Development 
+with PL/SQL 
+Instructor: Eric Maniraguha 
+Academic Year: 2026–2027 (Semester I) Groups: A, B, C and D 
+Time: 6:00 pm – 8:30 pm Duration: 2.5 hours 
+Date: Announced in class Total: Final Exam/40 
+ 
+Phase IV — Tables, Data Loading and Validation 
+Design your tables, explain every choice, build them with enabled constraints, and load your 
+real data. 
+Part A — Design 
+Task 1 — Entity Relationship Diagram (ERD) 
+Start from your Phase II logical ERD and turn it into the final ERD for your Oracle tables, using 
+crow's-foot notation (draw.io, Lucidchart or SQL Developer Data Modeler). 
+• Show every entity with its primary key (PK), foreign keys (FK), unique (UQ) and check 
+(CK) columns. 
+• Show cardinality (one or many) and optionality (mandatory or optional) at both ends of 
+every relationship. 
+• Resolve every many-to-many relationship with a junction table. 
+• Label each relationship with the delete rule you chose in Task 4. 
+• Your ERD must match the tables you create exactly. 
+Task 2 — Define and justify your tables 
+Extend your Phase II data dictionary. For every table, explain why it exists and how you defined 
+it: 
+• Purpose: which real-world entity or event the table stores. 
+• Normalization: show that the table is in Third Normal Form (3NF) and explain any table 
+you created to remove repeating groups or partial/transitive dependencies. 
+• Keys: why you chose a surrogate or natural primary key, and which columns must be 
+unique. 
+• Data dictionary: one row per column with data type, size, NULL/NOT NULL, 
+constraint and the reason for it, using the layout below. The Why / description column is 
+the most important: complete it for every column of your own tables. 
+
+2 
+Example data dictionary for PRODUCT: 
+Column Data type Null? Constraint Why / description 
+product_id NUMBER(10) No PK (identity)  
+product_name VARCHAR2(100) No NOT NULL  
+category_id NUMBER(10) No FK → CATEGORY  
+supplier_id NUMBER(10) Yes FK → SUPPLIER  
+unit_price NUMBER(10,2) No CHECK > 0  
+expiry_date DATE Yes —  
+Note: go beyond the example. Add any other constraints that protect your project's data, such as 
+CHECK rules on dates or status values, UNIQUE combinations of columns, or DEFAULT 
+values, and explain each one in your data dictionary. 
+Part B — Build 
+Task 3 — Create the tables and enable constraints 
+• Create the tables in your Phase III data tablespace, parent tables before child tables. 
+• Use all constraint types where they make sense: PRIMARY KEY, FOREIGN KEY, NOT 
+NULL, UNIQUE, CHECK and DEFAULT. 
+• Name every constraint using the convention below; do not rely on system-generated 
+names (SYS_C...). 
+• Make sure every constraint is ENABLED and VALIDATED. If you disable a constraint 
+to speed up a bulk load, you must re-enable and validate it afterwards and fix any rows 
+that fail. 
+• Prove the constraints work: for each constraint type, show one insert or update that is 
+correctly rejected, with the Oracle error message. 
+• Show the status of all your constraints from the data dictionary (name, type, table, status, 
+validated). 
+Naming convention: 
+Constraint Prefix Example 
+Primary key pk_<table> pk_product 
+Foreign key fk_<child>_<parent> fk_product_supplier 
+Unique uq_<table>_<column> uq_customer_phone 
+Check ck_<table>_<column> ck_product_unit_price 
+Index idx_<table>_<column> idx_product_supplier_id 
+View vw_<purpose> vw_daily_sales 
+ 
+3 
+Task 4 — Referential actions (delete and update rules) 
+Choose a rule for every foreign key. The table below shows which rules Oracle supports. Copy it 
+into your data dictionary and complete the two empty columns in your own words: what happens 
+to the child rows, and when and why you would apply the rule. 
+Rule Oracle support What happens when the 
+parent changes 
+When and why to apply it 
+ON DELETE 
+CASCADE 
+Supported   
+ON DELETE 
+SET NULL 
+Supported (FK column must be 
+nullable) 
+  
+NO ACTION / 
+RESTRICT 
+NO ACTION is Oracle's 
+default (no clause written). The 
+RESTRICT keyword is not 
+supported in Oracle; it exists in 
+MySQL and PostgreSQL. 
+  
+ON UPDATE 
+CASCADE 
+Not supported in Oracle 
+(available in MySQL, 
+PostgreSQL, SQL Server) 
+  
+ 
+For your project: 
+• Fill in a foreign-key decision table like the one below, covering every foreign key. 
+• Use at least one ON DELETE CASCADE, one ON DELETE SET NULL and one NO 
+ACTION relationship, where your design allows it. 
+• Demonstrate each rule: delete a parent row and show what happened to its child rows 
+(deleted, set to NULL, or delete rejected). 
+• Explain in 3–5 lines how you handle key updates in Oracle, given that ON UPDATE 
+CASCADE is not available. 
+Example foreign-key decision table: 
+Foreign key name Child table Parent table Rule chosen Why this rule 
+fk_sale_item_sale SALE_ITEM SALE ON DELETE 
+CASCADE 
+A sale line cannot exist 
+without its sale 
+fk_product_supplier PRODUCT SUPPLIER ON DELETE SET 
+NULL 
+Products stay on record if the 
+supplier leaves 
+fk_sale_customer SALE CUSTOMER NO ACTION Sales history must never be 
+lost 
+ 
+Task 5 — Indexes 
+• Index every foreign key column. Oracle does not do this automatically; without it, joins 
+are slower and deleting a parent row (especially with ON DELETE CASCADE) scans 
+and locks the whole child table. 
+• Index columns that are often used in WHERE, JOIN or ORDER BY clauses. 
+• Create at least one composite index and one unique or function-based index. 
+• Store indexes in your Phase III index tablespace. 
+4 
+• Justify each index in one line, and for one query show the execution plan before and after 
+adding the index. 
+Task 6 — Views 
+Create at least three views and explain what each one is for: 
+• A reporting view that joins several tables into one readable result. 
+• A summary view that uses GROUP BY (for example totals per day, per category or per 
+customer). 
+• A protected view created WITH READ ONLY or WITH CHECK OPTION, and explain 
+which one you used and why. 
+• Query each view and include the results. 
+Part C — Load and validate data 
+Task 7 — Load the raw data into a staging table 
+Load your raw file into a staging table using SQL Developer's Import Data wizard, SQL*Loader 
+or an external table. Keep all staging columns as text so no row is rejected during the load. 
+Task 8 — Clean the data 
+Trim spaces, convert types (dates and numbers), merge spelling variants and remove duplicates. 
+Record how many rows each cleaning step changed. 
+Task 9 — Move the data into your tables 
+Insert from staging into your tables, parent tables first, then child tables, so that every foreign 
+key finds its parent. 
+Task 10 — Validate and test 
+• Compare row counts between staging and your tables, and explain any difference. 
+• Confirm that no child row is missing its parent and that all constraints are still 
+ENABLED and VALIDATED. 
+• Test with joins, GROUP BY and subqueries. Main tables should hold 100–500+ rows. 
+Deliverables 
+Push the following to your capstone project's GitHub repository before the deadline announced 
+in class: 
+• docs/design/erd.png — updated ERD and its source file. 
+• docs/design/data_dictionary.md — updated with data types, table justifications and the 
+foreign-key decision table. 
+• database/ddl/ — 01_create_tables.sql, 02_constraints.sql, 03_indexes.sql, 
+04_views.sql. 
+• database/dml/ — 05_staging_load.sql, 06_clean.sql, 07_load_tables.sql. 
+• database/tests/ — 08_constraint_tests.sql, 09_cascade_tests.sql, 
+10_validation.sql. 
+• queries/ — test queries (joins, GROUP BY, subqueries, views). 
+• screenshots/ — results of every test, showing your PDB name. 
+5 
+• Every script must start with a comment header containing your name, student ID, group 
+and project name. 
+Grading Rubric 
+Criterion Meets expectations Partly meets Does not meet Marks 
+ERD Correct crow's-foot 
+notation; all entities, 
+keys, cardinality and 
+optionality shown; 
+matches the tables 
+Minor notation errors 
+or missing details 
+No ERD, or does not 
+match the tables 
+ 
+Table design and 
+justification 
+Tables in 3NF; complete 
+data dictionary; clear 
+reason for every table 
+and design choice 
+Some tables or 
+reasons missing 
+No justification  
+Constraints All constraint types used 
+and named, plus project-
+specific constraints; all 
+ENABLED and 
+VALIDATED; violation 
+tests shown 
+Some constraints 
+missing, unnamed or 
+not validated 
+Constraints missing 
+or disabled 
+ 
+Referential 
+actions 
+Rule table completed 
+correctly in own words; 
+every FK has a justified 
+rule; CASCADE, SET 
+NULL and NO 
+ACTION demonstrated 
+Rules chosen but 
+reasons weak or not 
+demonstrated 
+Rules missing or 
+wrong  
+Indexes FK and frequently 
+searched columns 
+indexed; justified; 
+execution plan 
+compared 
+Indexes created 
+without justification 
+No indexes  
+Views At least three useful 
+views, including one 
+read-only or check-
+option view 
+Fewer views or 
+unclear purpose 
+No views  
+Data loading and 
+cleaning 
+Staging used; data 
+cleaned; parent tables 
+loaded first; 100–500+ 
+rows 
+Data loaded with 
+errors or too few rows 
+Data not loaded  
+Validation and 
+testing 
+Row counts match; no 
+orphans; joins, GROUP 
+BY and subqueries work 
+Partial checks No checks  
+Total     
+May your knowledge grow, your skills improve, and your work reflect excellence in everything 
+you do. 
+Excel with excellence! 

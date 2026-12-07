@@ -1,0 +1,229 @@
+1 
+ 
+Faculty of Information Technology 
+Department All 
+FINAL EXAM: Academic year 2026-2027 (Semester I) 
+Course Code and Name: INSY 8311 & Database 
+Development with PL/SQL 
+Instructor: Eric Maniraguha 
+Time: 6:00 pm – 8:00 pm Exam Duration: 2.5 hours 
+Date: Announced in class Group: I, B, C and D 
+Total max: Final Exam/40 
+ 
+Phase VII — Documentation, Innovation and Final Presentation 
+Finish the repository, show your innovation, and present the working system. 
+Objective 
+This is the final phase of the capstone project. You bring Phases 0 to VI together into one complete, working 
+system: a finished GitHub repository, an innovation that makes your database interactive, a clear data 
+pipeline, and a final presentation in which you demonstrate your system live and defend your own work. 
+ 
+Mandatory Rule: Everything you present must run live on your own PDB with your own data. 
+Static pictures, mock-ups, or work copied from another student or generated for you do not 
+count. 
+Tasks 
+1. Complete the GitHub repository so that anyone can understand and run your project. 
+2. Build and document your innovation connected to your real Oracle database. 
+3. Draw your data pipeline from raw data to final results, and explain your challenges and future 
+improvements. 
+4. Demonstrate how security is applied in your project, and be ready to explain the code. 
+5. Prepare the final presentation (maximum 10 slides) and submit it before the exam. 
+6. Present and defend your working system live. 
+Task 1 — GitHub Repository 
+Update your README.md so that it describes the whole project. It must contain: 
+• Identity: project title, your name, student ID, group and PDB name. 
+• Problem and objectives: the problem statement, main objective and specific objectives. 
+• Data source: dataset link, licence and size, with a link to data/dataset_card.md. 
+• Business process: the modeling tool used and the published diagram link (Phase I). 
+
+2 
+• Database design: ERD image and link to the data dictionary (Phase II). 
+• How to run: step-by-step instructions to run every script in order, from creating the PDB to 
+running the tests. 
+• PL/SQL, triggers and security: a short summary of your procedures, functions, package, triggers, 
+audit log and security measures. 
+• Innovation: what it does, the tool used, and a link to the innovation/ folder. 
+• Data pipeline, challenges and future work (Task 3). 
+• References in APA format. 
+Final repository structure 
+Your repository must contain the folders from every phase, organised as follows: 
+firstname_studentID_projectShortName/ 
+├── README.md 
+├── data/                raw/  ·  dataset_card.md 
+├── docs/ 
+│   ├── research/        research_log.md 
+│   ├── proposal/ 
+│   ├── business_process/ 
+│   ├── design/          normalization.md · erd.png · data_dictionary.md 
+│   ├── pipeline/        data_pipeline.png 
+│   ├── presentation/    final presentation (.pptx) 
+│   └── phase6_report.pdf 
+├── database/setup/      01_create_pdb.sql … 05_verify.sql 
+├── plsql/               procedures/ · functions/ · packages/ · analytics/ · triggers/ 
+├── queries/             audit log queries 
+├── tests/               test scripts and results 
+├── trace/               TKPROF output 
+├── innovation/          README.md · source files · screenshots/ 
+└── screenshots/         evidence showing your PDB name 
+ 
+Screenshots must be meaningful and show your project or PDB name: ERD, tables, sample data, code, test 
+results and audit log. Every script must start with a comment header containing your name, student ID, 
+group and project name. 
+Task 2 — Innovation (8 marks) 
+Make your database interactive: connect at least one tool that lets people see, use or protect the data beyond 
+SQL Developer. Build the option you named in Phase 0, or explain in your README why you changed it. 
+Option What you build Example tools Example 
+Analytics 
+dashboard 
+A live dashboard on your 
+Oracle data: KPIs, trends, 
+filters 
+Power BI, Tableau, Excel 
+Power Query 
+Monthly sales and expiring 
+stock by district 
+User interface A simple app where users 
+enter and view data; the app 
+calls your PL/SQL procedures 
+Oracle APEX, Python 
+(Streamlit, Flask), Java, 
+PHP, .NET 
+A clerk records a sale; the 
+app calls record_sale 
+Security 
+monitoring 
+Dashboards and alerts on your 
+audit log, denied actions and 
+database health 
+Grafana, Oracle Enterprise 
+Manager, Kibana 
+Denied INSERT attempts per 
+user per day 
+3 
+Option What you build Example tools Example 
+Smart 
+automation 
+The database acts on its own, 
+on a schedule 
+DBMS_SCHEDULER, 
+UTL_MAIL, REST APIs 
+(ORDS) 
+A nightly job creates alerts 
+and emails the manager 
+Advanced 
+analytics 
+Scores, forecasts or 
+predictions from your data 
+Oracle Machine Learning, 
+Python with SQL, analytic 
+SQL 
+A loan-default risk score for 
+each borrower 
+Rules 
+• It must be connected to your real Oracle database. Static pictures or mock-ups do not count. 
+• Business rules stay in PL/SQL. The tool shows or uses the data; your procedures and triggers 
+enforce the rules. For example, if your app inserts on a weekday, your Phase VI trigger must still 
+deny it. 
+• You demonstrate it live in the final presentation. 
+• Document it in the innovation/ folder: what it does, the tool and version, how to connect it to your 
+PDB, how to run it, and screenshots. 
+• Never commit passwords or connection secrets; use placeholders such as <your_password> in 
+your instructions. 
+Task 3 — Data Pipeline, Challenges and Future Work 
+Draw one clear data pipeline diagram that explains your idea and shows how your data travelled from its 
+source to your final results. Draw it yourself in draw.io, Lucidchart or Canva, save it as 
+docs/pipeline/data_pipeline.png, and use it on slide 9. Your diagram must cover these stages: 
+# Stage Phase What your diagram must show 
+1 Data source 0, II Where the raw data came from (link, licence, size) and the raw 
+file in data/raw/ 
+2 Quality check and design II Issues counted in the dataset card; UNF → 3NF; ERD and 
+data dictionary 
+3 Database III Your PDB, admin user and tablespaces 
+4 Cleaning and loading IV How the raw values were converted, cleaned and loaded into 
+your tables 
+5 Business logic V Procedures, functions, package, cursors and window-function 
+analyses 
+6 Rules, security and 
+auditing 
+VI Triggers that allow or deny actions, and the audit log they 
+write to 
+7 Innovation VII The tool connected to your PDB and what it reads or calls 
+8 Final results VII What the user finally sees: reports, dashboards, alerts or 
+decisions 
+ 
+Alongside the diagram, write a short section in your README and be ready to explain: 
+• Challenges: the real problems you met during the project (data quality, design, errors, tools) and 
+how you solved them. 
+• Future work: what you would improve or add next, and why it would help the users of your 
+system. 
+4 
+Task 4 — Security 
+Every project must show how security has been applied. During your defence you must be able to explain 
+it and demonstrate the code. Prepare to show: 
+• Rule enforcement: an INSERT, UPDATE or DELETE denied on a weekday or holiday, with 
+a clear message. 
+• Auditing: the denied attempt still recorded in the audit log with the user, date, table, operation 
+and result. 
+• Access control: a user without the required privileges being blocked. 
+• SQL injection: an injection attempt that fails, and the code (for example bind variables) that 
+prevents it. 
+• Innovation security: how your tool connects safely and cannot bypass your PL/SQL rules. 
+Task 5 — Final Presentation (maximum 10 slides) 
+# Slide What to cover 
+1 Title Project name, your name and student ID, group, course, instructor, GitHub 
+link 
+2 Problem The real problem, who it affects and why it matters 
+3 Solution What your system does and your objectives 
+4 Data and database design Data source, ERD and main tables (3NF) 
+5 Business process Your Phase I swimlane diagram, briefly explained 
+6 PL/SQL approach Key procedures, functions and package, and the task each one solves 
+7 Triggers, security and 
+auditing 
+Weekday/holiday rule, access control, SQL-injection protection and audit 
+log 
+8 Innovation (live demo) Switch to the live tool connected to your PDB 
+9 Results and data pipeline Your data pipeline diagram and the final results it produces 
+10 Conclusion and future work Challenges you faced, how you solved them, and what you would improve 
+next 
+ 
+• Name the file GrpName_StudentId_FirstName_ProjectName_presentation.pptx. 
+• Email it with your GitHub link to eric.maniraguha@auca.ac.rw before the exam, and upload it to 
+docs/presentation/. 
+Tip: Show, don’t just tell. Weak: “My system has security.” Strong: “Watch: I try to insert a sale on 
+Monday, the trigger blocks it, and here is the DENIED row in the audit log.” 
+Task 6 — Live Demonstration and Defence 
+Run your demonstration on your own PDB, in this order: 
+1. Open your GitHub repository and README. 
+2. Connect to your PDB and show its name. 
+3. Run one procedure and one function, and show the result in your tables. 
+4. Trigger a denied action and show it in the audit log. 
+5. Demonstrate your innovation live. 
+5 
+6. Present your data pipeline and answer questions on any part of your code. 
+The instructor may ask you to explain, change or rerun any part of your work. You must be able to defend 
+everything you submit. 
+Deliverables 
+Push the following to your capstone project’s GitHub repository before the deadline announced in class: 
+• README.md — complete, covering every item in Task 1. 
+• innovation/ — source files, README.md and screenshots of the working tool. 
+• docs/pipeline/data_pipeline.png — your data pipeline diagram. 
+• docs/presentation/ — your final presentation. 
+• screenshots/ — final evidence showing your PDB name. 
+• All files from Phases 0 to VI, organised in the final repository structure. 
+Final Checklist 
+☐ README updated with every section listed in Task 1 
+☐ Repository matches the final structure; all phase folders present 
+☐ Every script starts with a comment header and runs in the documented order 
+☐ Innovation connected to my PDB, documented in innovation/ with screenshots 
+☐ No passwords or connection secrets committed to GitHub 
+☐ Data pipeline diagram saved in docs/pipeline/ and included on slide 9 
+☐ Challenges and future improvements written in the README 
+☐ Security measures ready to demonstrate and explain in code 
+☐ Presentation has at most 10 slides and follows the naming rule 
+☐ PPT Report submission – Click Me  
+☐ Live demo rehearsed on my own PDB 
+ 
+Proverbs 16:3 
+“Commit to the Lord whatever you do, and he will establish your plans.” 
+This verse encourages us to dedicate everything we do with full commitment and purpose. It reminds us 
+that proper planning, combined with hard work and focus, leads to better outcomes. 
+Excel with excellence! 

@@ -1,0 +1,123 @@
+1 
+ 
+Faculty of Information Technology — All Departments 
+FINAL EXAM — Capstone Project 
+Course: INSY 8311 – Database Development 
+with PL/SQL 
+Instructor: Eric Maniraguha 
+Academic Year: 2026–2027 (Semester I) Groups: A, B, C and D 
+Time: 6:00 pm – 8:30 pm Duration: 2.5 hours 
+Date: Announced in class Total: Final Exam/40 
+ 
+Phase VI — Advanced Programming and Auditing 
+Triggers, security rules, auditing and performance tracing. 
+Mandatory Rule 
+Employees cannot INSERT, UPDATE or DELETE on weekdays (Monday–Friday) or on 
+public holidays of the upcoming month. Holiday dates must be stored in a HOLIDAYS 
+table. 
+Tasks 
+1. Create the HOLIDAYS table and an audit log table that records the user, date and time, 
+table, operation and result (ALLOWED or DENIED). 
+2. Write a function that checks whether today is a weekday or a holiday. 
+3. Write simple triggers and one compound trigger that block forbidden actions with a clear 
+message. 
+4. Log every attempt, allowed or denied. 
+5. Trace two different transactions with SQL Trace, format the trace files with TKPROF, 
+and compare them. 
+6. Apply a security approach to your database, including protection against SQL injection. 
+7. Write a report that answers the questions below, with screenshots as evidence and your 
+own feedback on this phase. 
+Questions to Answer in Your Report 
+1. Holidays: How does your function decide which holidays belong to “the upcoming 
+month”, and what happens at the end of a month or a year? 
+2. Triggers: Why did you need a compound trigger? What problem would you face if you 
+used only simple triggers? 
+
+2 
+3. Auditing: When an action is denied, the change is cancelled. How do you make sure the 
+denied attempt is still saved in the audit log? 
+4. Performance: Using your TKPROF output, how do the two transactions differ in parse, 
+execute and fetch counts and times? What would you change based on these results? 
+5. Access control: Who can do what in your database, and how did you enforce it? 
+6. SQL injection: Where could SQL injection happen in your code, how did you test it, and 
+how did you prevent it? 
+7. Testing: Your rule depends on the current date. How did you test weekend and holiday 
+behaviour on a normal weekday? 
+8. Feedback: What worked well in this phase, what was difficult, and what would you 
+improve if you had more time? 
+Tests to Show 
+☐  INSERT, UPDATE and DELETE on a weekday are denied 
+☐  INSERT on a weekend is allowed 
+☐  INSERT on a holiday is denied 
+☐  Every attempt, allowed or denied, appears in the audit log with the user’s name 
+☐  The error message for a denied action is clear to the user 
+☐  TKPROF output for both traced transactions 
+☐  An SQL injection attempt fails 
+☐  A user without the required privileges is blocked 
+ 
+Deliverables 
+Push the following to your capstone project's GitHub repository before the deadline announced 
+in class: 
+• plsql/triggers/ — trigger and function code. 
+• queries/ — audit log queries. 
+• trace/ — the TKPROF output files for both transactions. 
+• docs/phase6_report.pdf — your report with answers, screenshots and feedback. 
+• screenshots/ — evidence of every test, showing your PDB name. 
+• Every script must start with a comment header containing your name, student ID, group 
+and project name. 
+3 
+Grading Rubric 
+Criterion Meets expectations Partly meets Does not meet Marks 
+Rule enforcement Weekday and holiday 
+rule enforced on all 
+protected tables with 
+clear messages 
+Rule enforced on 
+some tables or 
+operations only 
+Rule not enforced  
+Triggers Simple and compound 
+triggers work and their 
+roles are justified 
+Triggers work but 
+roles not explained 
+Triggers missing or 
+failing 
+ 
+Auditing Every attempt, allowed 
+or denied, is logged 
+with complete details 
+Some attempts or 
+details missing 
+No audit log  
+SQL Trace and 
+TKPROF 
+Two transactions 
+traced, compared and 
+conclusions drawn 
+Trace produced but 
+not compared 
+No trace  
+Security Security approach 
+applied and explained; 
+SQL injection tested 
+and prevented 
+Security explained 
+but not demonstrated 
+No security work  
+Testing All required tests shown 
+with screenshots 
+Some tests missing No tests  
+Report and 
+feedback 
+Clear report answering 
+every question, with 
+screenshots and honest 
+feedback 
+Report incomplete No report  
+Total     
+Proverbs 16:3 
+“Commit to the Lord whatever you do, and he will establish your plans.” 
+This verse encourages us to dedicate everything we do with full commitment and purpose. It 
+reminds us that proper planning, combined with hard work and focus, leads to better outcomes. 
+Excel with excellence! 

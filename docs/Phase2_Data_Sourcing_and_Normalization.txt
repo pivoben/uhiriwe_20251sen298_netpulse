@@ -1,0 +1,69 @@
+1 
+ 
+Faculty of Information Technology — All Departments 
+FINAL EXAM — Capstone Project 
+Course: INSY 8311 – Database Development 
+with PL/SQL 
+Instructor: Eric Maniraguha 
+Academic Year: 2026–2027 (Semester I) Groups: A, B, C and D 
+Time: 6:00 pm – 8:30 pm Duration: 2.5 hours 
+Date: Announced in class Total: Final Exam/40 
+ 
+Phase II — Data Sourcing, Normalization and Logical Design 
+Turn raw data into normalised relational tables. 
+Objective 
+Real data usually arrives as one wide CSV file or as nested JSON (NoSQL-style) records. In this 
+phase you organise your dataset into relational tables in Third Normal Form (3NF) and show 
+every step. This design is the blueprint you will build in Oracle in Phase IV. You will demonstrate 
+it in class. 
+Tasks 
+1. Store the raw data in data/raw/ exactly as downloaded; never edit this file. It must hold 
+at least 500 records, and any personal data (names, phone numbers, ID numbers) must be 
+anonymised. Describe it in data/dataset_card.md: source link, licence, format, size, date 
+collected and what one record represents. 
+2. Check its quality and report counts, not just issues (for example: 37 missing dates, 12 
+duplicate rows, 4 spellings of the same district, prices stored as text). Record the results in 
+the dataset card. Do not fix anything yet; you will clean the data in Phase IV. 
+3. Identify the entities: nested objects and repeated values become separate tables; lists 
+become child tables; every many-to-many relationship is resolved with a junction table. 
+Aim for at least 5 related tables. 
+4. Normalise step by step (UNF → 1NF → 2NF → 3NF) using your real data. At each form, 
+show 3–5 real rows, and for every split name the dependency you removed (repeating 
+group, partial dependency or transitive dependency) in one sentence. 
+5. Map every raw field to its target table and column, or say why you dropped it. Note any 
+type conversion the field will need (for example text to DATE or NUMBER); this becomes 
+your cleaning checklist in Phase IV. 
+6. Design the logical ERD and data dictionary: entities, primary and foreign keys, 
+relationships, cardinality and optionality, in crow's-foot notation. List each column with its 
+
+2 
+meaning and whether it is required or unique. Leave out Oracle data types and sizes; you 
+will add them in Phase IV. 
+Example: from a NoSQL record to 3NF 
+{ "sale_id": 1001, "date": "2026-03-04", 
+  "pharmacy": { "name": "Kigali Central", "district": "Nyarugenge" }, 
+  "items": [ 
+    { "drug": "Amoxicillin 500mg", "qty": 2, "supplier": "MediSupply" }, 
+    { "drug": "Paracetamol 500mg", "qty": 1, "supplier": "PharmaPlus" } 
+  ] } 
+Form What changes and why 
+UNF One sale holds a repeating list of items (a repeating group). 
+1NF Remove the repeating group: one row per sale item, every column holds a single value. Key: 
+(sale_id, drug). 
+2NF Remove partial dependencies: date and pharmacy depend only on sale_id, so they move to SALE; 
+qty stays in SALE_ITEM. 
+3NF Remove transitive dependencies: district depends on the pharmacy, so it moves to PHARMACY; 
+supplier depends on the drug, so drug details move to PRODUCT and supplier details to 
+SUPPLIER. 
+ 
+Deliverable 
+data/ (raw file and dataset card) and docs/design/ (normalization.md, erd.png, 
+data_dictionary.md). 
+In class, in 5 minutes: open your raw file, pick one record, and show where each of its values 
+ends up in your 3NF tables. 
+ 
+Think Smart. Normalize Right. Design With Excellence. 
+A well-designed database is not measured by how much data it stores, but by how intelligently it 
+organizes information. 
+ 
+Excel with excellence! 

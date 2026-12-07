@@ -1,0 +1,113 @@
+1 
+ 
+Faculty of Information Technology — All Departments 
+FINAL EXAM — Capstone Project 
+Course: INSY 8311 – Database Development 
+with PL/SQL 
+Instructor: Eric Maniraguha 
+Academic Year: 2026–2027 (Semester I) Groups: A, B, C and D 
+Time: 6:00 pm – 8:30 pm Duration: 2.5 hours 
+Date: Announced in class Total: Final Exam/40 
+ 
+Phase III — Database (PDB) Creation 
+Create the Oracle pluggable database that will hold your capstone project. 
+Tasks 
+Task 1 — Create the pluggable database 
+Name your PDB using the pattern GroupName_StudentID_FirstName_ProjectName_DB. 
+• Example: mon_12121_eric_pharmatrack_db 
+• Use lowercase letters, digits and underscores only. The name must start with a letter. 
+• Keep the name to 30 characters or fewer. Shorten the project name if needed. 
+• Open the PDB and save its state so it opens automatically after a restart. 
+Task 2 — Create the PDB admin user 
+• Username: firstname_admin (for example eric_admin). 
+• Password: your first name. This is a lab-only convention; never use weak passwords on a 
+real system. 
+• Privileges: grant the DBA role to this user inside your PDB. 
+• Connect as this user to your PDB and confirm the connection in a screenshot. 
+Task 3 — Configure tablespaces 
+Inside your PDB, create the following tablespaces: 
+• Data tablespace <project>_data: 100M, AUTOEXTEND ON NEXT 10M MAXSIZE 
+1G. 
+• Index tablespace <project>_idx: 50M, AUTOEXTEND ON NEXT 10M MAXSIZE 
+500M. 
+• Temporary tablespace <project>_temp: 50M, AUTOEXTEND ON NEXT 10M 
+MAXSIZE 500M. 
+
+2 
+• Make the data tablespace the admin user's default tablespace and the temporary 
+tablespace its temporary tablespace, with an unlimited quota on the data and index 
+tablespaces. 
+Task 4 — Archive logging 
+Archive logging is a container (CDB) setting, not a PDB setting. Enabling it requires SYSDBA 
+access and a restart of the whole CDB. 
+• Check and show the current archive log mode of the database. 
+• In your script, write a short comment (3–5 lines) explaining why archive logging cannot 
+be enabled for a single PDB. 
+• On your own local installation only: enable ARCHIVELOG mode and include the steps 
+in your script. Do not change the archive log mode on the shared lab server. 
+Task 5 — Enterprise Manager Express 
+• Configure an HTTPS port for your PDB: use 55xx, where xx is the last two digits of your 
+student ID. 
+• Open https://localhost:55xx/em and log in as your admin user. 
+• Take screenshots that clearly show your PDB name, your username, and the tablespaces 
+page. 
+• If EM Express is not available on your Oracle version, use SQL Developer's DBA panel 
+instead and show the same information. 
+Task 6 — Verification and submission 
+Write and run your own queries that confirm each item below, and include the output (screenshot 
+or spooled text) in your submission: 
+• Your PDB exists and is open. 
+• Your admin user's default and temporary tablespaces. 
+• Each tablespace with its size, autoextend setting and maximum size. 
+• The archive log mode of the database. 
+Deliverables 
+Push the following to your capstone project's GitHub repository before the deadline announced 
+in class: 
+• database/setup/ — numbered SQL scripts: 01_create_pdb.sql, 02_create_user.sql, 
+03_tablespaces.sql, 04_archive_log.sql, 05_verify.sql. 
+• screenshots/ — EM Express screenshots and query output. Each screenshot must show 
+your PDB name; include the date and time where possible. 
+• Every script must start with a comment header containing your name, student ID, group 
+and project name. 
+3 
+Grading Rubric 
+Criterion Meets expectations Partly meets Does not meet Marks 
+Scripts All scripts run without 
+errors and follow the 
+naming rule 
+Scripts run with 
+minor errors or 
+naming issues 
+Scripts missing or do 
+not run 
+ 
+Configuration Sizes, autoextend and 
+defaults set exactly as 
+specified 
+Objects created but 
+some settings missing 
+Objects not created  
+Evidence Screenshots and query 
+output clearly show the 
+student's own PDB, 
+user and date 
+Evidence incomplete 
+or unclear 
+No evidence, or 
+evidence belongs to 
+another student 
+ 
+Explanation Correct, concise 
+explanation of CDB vs 
+PDB scope for archive 
+logging 
+Partly correct 
+explanation 
+No explanation  
+Total    /40 
+ 
+Your future is not defined by one examination, but by the character, faith, perseverance, and 
+choices you build along the way. 
+God bless you all! 
+ 
+Excel with excellence! 

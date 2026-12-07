@@ -1,0 +1,161 @@
+1 
+ 
+Faculty of Information Technology — All Departments 
+FINAL EXAM — Capstone Project 
+Course: INSY 8311 – Database Development 
+with PL/SQL 
+Instructor: Eric Maniraguha 
+Academic Year: 2026–2027 (Semester I) Groups: I, B, C and D 
+Time: 6:00 pm – 8:30 pm Duration: 2.5 hours 
+Date: Announced in class Total: Final Exam/40 
+ 
+Phase V — PL/SQL Development 
+Write the business logic of your system on the tables you built in Phase IV. 
+Requirements 
+Component Minimum Question your work must answer 
+Procedures 3–5 Which tasks in your system change data, and which parameters (IN, 
+OUT, IN OUT) does each task need? 
+Functions 3–5 What does your system need to calculate, validate or look up, and 
+where will each function be called from? 
+Package 1 Which procedures and functions belong together, and which of them 
+should stay hidden from other users? 
+Explicit cursor 1 Which process in your system must handle many rows, and when 
+would processing them in bulk be faster than one at a time? 
+Window functions 3–5 Which business questions about your data need ranking, comparison 
+with a previous or next row, or a running total? 
+Exception handling Every 
+subprogram 
+What can go wrong in each subprogram, and what should the user see 
+when it does? 
+Transactions Where needed Which operations must succeed or fail as one unit, and how will you 
+guarantee that? 
+ 
+Design Questions 
+Answer each question in plsql/README.md before you write your code, and make sure your code 
+matches your answers. Base every answer on your own project. 
+1. Which business problem does each of your procedures and functions solve, and why 
+should that logic live in the database rather than in the application? 
+2. How will your code keep working if the data type or size of a column changes later? 
+
+2 
+3. Which values in your code might change in the future, and how will you avoid writing 
+them directly into the code? 
+4. Which Oracle errors can each subprogram raise, and how will you turn them into 
+messages a user can understand? 
+5. Where should each COMMIT happen: inside the procedure or in the program that calls 
+it? Why? 
+6. What does each window-function result tell you about your business, and what decision 
+could someone make from it? 
+7. How will you prove that every object you created compiled without errors? 
+8. What naming convention will you use for procedures, functions, packages, cursors, 
+exceptions, parameters and variables, and why does a convention matter? 
+Testing Questions 
+Test every procedure and function, and let your test results answer these questions: 
+1. Which normal inputs should succeed, and do they? 
+2. Which edge cases sit on the boundaries of your business rules, and how does your code 
+behave there? 
+3. Which invalid inputs must be rejected, and what error does each one raise? 
+4. How will you record each test so that a reader can compare the expected result with the 
+actual result? 
+5. How can you prove that a transaction which fails part-way leaves your data unchanged? 
+Deliverables 
+Push the following to your capstone project's GitHub repository before the deadline announced 
+in class: 
+• plsql/README.md — your answers to the design questions. 
+• plsql/procedures/, plsql/functions/, plsql/packages/ — one script per object, 
+numbered in the order they must be run. 
+• plsql/analytics/ — window-function queries, each with the business question it 
+answers. 
+• tests/ — test scripts and your recorded test results. 
+• screenshots/ — evidence of your tests, showing your PDB name. 
+• Every script must start with a comment header containing your name, student ID, group 
+and project name. 
+3 
+Grading Rubric 
+Criterion Meets expectations Partly meets Does not meet Marks 
+Procedures 3–5 working procedures 
+with IN, OUT and IN 
+OUT parameters solving 
+real project tasks 
+Fewer procedures or 
+parameter types 
+missing 
+No working 
+procedures 
+ 
+Functions Calculation, validation 
+and lookup functions 
+that return correct values 
+Some function types 
+missing or incorrect 
+No working 
+functions 
+ 
+Package Spec and body compile; 
+related subprograms 
+grouped; private 
+subprogram used 
+Package incomplete 
+or poorly grouped 
+No package  
+Cursors and bulk 
+processing 
+Explicit cursor and 
+BULK COLLECT or 
+FORALL used correctly 
+Only one of the two, 
+or used incorrectly 
+No cursor  
+Window functions 3–5 analyses with clear 
+business questions and 
+explained results 
+Fewer analyses or 
+results not explained 
+No window functions  
+Exception 
+handling 
+Predefined and user-
+defined exceptions with 
+clear error messages in 
+every subprogram 
+Handling present but 
+incomplete 
+No exception 
+handling 
+ 
+Transactions COMMIT, 
+ROLLBACK and 
+SAVEPOINT used 
+correctly; rollback test 
+shown 
+Transactions used 
+without proof 
+No transaction 
+control 
+ 
+Testing Normal, edge-case and 
+invalid tests recorded for 
+every subprogram 
+Some tests missing No tests  
+Design answers Every question 
+answered clearly, with 
+reasons drawn from 
+your own project 
+Some answers 
+missing or generic 
+Questions not 
+answered  
+Code quality All objects compile; 
+consistent naming; code 
+survives column 
+changes; code 
+commented 
+Minor quality issues Code does not 
+compile 
+ 
+Total     
+Proverbs 16:3 
+“Commit to the Lord whatever you do, and he will establish your plans.” 
+This verse encourages us to dedicate everything we do with full commitment and purpose. It 
+reminds us that proper planning, combined with hard work and focus, leads to better outcomes. 
+Excel with excellence! 
